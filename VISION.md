@@ -128,7 +128,7 @@ The progression is therefore:
 - **Fine-tuning:** Improve the SLM's ability to select, adapt, and orchestrate analytical blueprints.
 - **Progressive autonomy:** Automate increasingly complex workflows while retaining transparency, validation, and user control.
 
-These capabilities should be developed incrementally. The blueprint system can begin with a small collection of deterministic procedures before the specialized model is fine-tuned.
+These capabilities have been implemented incrementally across modular layers (`ingestion/`, `profiling/`, `quality/`, `statistics/`, `analytics/`, `blueprints/`, `intelligence/`, `orchestration/`, `visualization/`, `reporting/`, `memory/`, `interfaces/`), with the blueprint system anchored by a validated library of deterministic procedures before specialized SLM fine-tuning.
 
 ## 8. The User Experience
 

@@ -1,0 +1,450 @@
+{
+  "verdict": "INTEGRATION CLEARLY IMPROVES PERFORMANCE",
+  "overall": {
+    "base_qwen": {
+      "n": 240,
+      "mean_planning_score": 43.74,
+      "mean_answer_score": 41.79,
+      "strict_success_rate": 0.0333,
+      "numerical_correctness_rate": 0.0,
+      "numerical_n": 129,
+      "critical_error_rate": 0.5708,
+      "false_abstention_rate": 0.0,
+      "false_execution_rate": 0.1042,
+      "clarification_acc": 0.0,
+      "abstention_acc": 0.0,
+      "total_tokens": 553324,
+      "avg_tokens": 2305.5,
+      "median_tokens": 2148.5,
+      "slm_invocation_rate": 1.0,
+      "inference_latency_ms": {
+        "mean": 3660.47,
+        "median": 3468.12,
+        "p95": 6083.22
+      },
+      "workflow_latency_ms": {
+        "mean": 3660.66,
+        "median": 3468.31,
+        "p95": 6083.36
+      }
+    },
+    "integrated_engine": {
+      "n": 240,
+      "mean_planning_score": 66.1,
+      "mean_answer_score": 83.04,
+      "strict_success_rate": 0.6542,
+      "numerical_correctness_rate": 0.5116,
+      "numerical_n": 129,
+      "critical_error_rate": 0.0083,
+      "false_abstention_rate": 0.0417,
+      "false_execution_rate": 0.0083,
+      "clarification_acc": 1.0,
+      "abstention_acc": 0.875,
+      "total_tokens": 75418,
+      "avg_tokens": 314.2,
+      "median_tokens": 0.0,
+      "slm_invocation_rate": 0.1375,
+      "inference_latency_ms": {
+        "mean": 466.06,
+        "median": 0.0,
+        "p95": 3362.41
+      },
+      "workflow_latency_ms": {
+        "mean": 593.92,
+        "median": 78.56,
+        "p95": 3493.37
+      }
+    },
+    "deterministic_control": {
+      "n": 240,
+      "mean_planning_score": null,
+      "mean_answer_score": 83.54,
+      "strict_success_rate": 0.6667,
+      "numerical_correctness_rate": 0.5039,
+      "numerical_n": 129,
+      "critical_error_rate": 0.0042,
+      "false_abstention_rate": 0.0417,
+      "false_execution_rate": 0.0083,
+      "clarification_acc": 1.0,
+      "abstention_acc": 0.875,
+      "total_tokens": 0,
+      "avg_tokens": 0.0,
+      "median_tokens": 0.0,
+      "slm_invocation_rate": 0.0,
+      "inference_latency_ms": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "workflow_latency_ms": {
+        "mean": 127.48,
+        "median": 70.34,
+        "p95": 276.87
+      }
+    }
+  },
+  "fits_4k_cohort": {
+    "base_qwen": {
+      "n": 75,
+      "mean_planning_score": 45.7,
+      "mean_answer_score": 38.93,
+      "strict_success_rate": 0.08,
+      "numerical_correctness_rate": 0.0,
+      "numerical_n": 41,
+      "critical_error_rate": 0.4,
+      "false_abstention_rate": 0.0,
+      "false_execution_rate": 0.08,
+      "clarification_acc": 0.0,
+      "abstention_acc": 0.0,
+      "total_tokens": 174140,
+      "avg_tokens": 2321.9,
+      "median_tokens": 2525.0,
+      "slm_invocation_rate": 1.0,
+      "inference_latency_ms": {
+        "mean": 3468.19,
+        "median": 3425.11,
+        "p95": 6322.35
+      },
+      "workflow_latency_ms": {
+        "mean": 3468.38,
+        "median": 3425.25,
+        "p95": 6322.55
+      }
+    },
+    "integrated_engine": {
+      "n": 75,
+      "mean_planning_score": 68.13,
+      "mean_answer_score": 84.8,
+      "strict_success_rate": 0.68,
+      "numerical_correctness_rate": 0.6098,
+      "numerical_n": 41,
+      "critical_error_rate": 0.0133,
+      "false_abstention_rate": 0.04,
+      "false_execution_rate": 0.0,
+      "clarification_acc": 1.0,
+      "abstention_acc": 1.0,
+      "total_tokens": 17497,
+      "avg_tokens": 233.3,
+      "median_tokens": 0.0,
+      "slm_invocation_rate": 0.12,
+      "inference_latency_ms": {
+        "mean": 374.84,
+        "median": 0.0,
+        "p95": 3071.46
+      },
+      "workflow_latency_ms": {
+        "mean": 429.47,
+        "median": 66.32,
+        "p95": 3154.61
+      }
+    }
+  },
+  "large_dataset_cohort": {
+    "base_qwen": {
+      "n": 165,
+      "mean_planning_score": 42.85,
+      "mean_answer_score": 43.09,
+      "strict_success_rate": 0.0121,
+      "numerical_correctness_rate": 0.0,
+      "numerical_n": 88,
+      "critical_error_rate": 0.6485,
+      "false_abstention_rate": 0.0,
+      "false_execution_rate": 0.1152,
+      "clarification_acc": 0.0,
+      "abstention_acc": 0.0,
+      "total_tokens": 379184,
+      "avg_tokens": 2298.1,
+      "median_tokens": 2113.0,
+      "slm_invocation_rate": 1.0,
+      "inference_latency_ms": {
+        "mean": 3747.87,
+        "median": 3505.63,
+        "p95": 6001.54
+      },
+      "workflow_latency_ms": {
+        "mean": 3748.06,
+        "median": 3505.9,
+        "p95": 6001.75
+      }
+    },
+    "integrated_engine": {
+      "n": 165,
+      "mean_planning_score": 65.18,
+      "mean_answer_score": 82.24,
+      "strict_success_rate": 0.6424,
+      "numerical_correctness_rate": 0.4659,
+      "numerical_n": 88,
+      "critical_error_rate": 0.0061,
+      "false_abstention_rate": 0.0424,
+      "false_execution_rate": 0.0121,
+      "clarification_acc": 1.0,
+      "abstention_acc": 0.8333,
+      "total_tokens": 57921,
+      "avg_tokens": 351.0,
+      "median_tokens": 0.0,
+      "slm_invocation_rate": 0.1455,
+      "inference_latency_ms": {
+        "mean": 507.53,
+        "median": 0.0,
+        "p95": 3436.33
+      },
+      "workflow_latency_ms": {
+        "mean": 668.67,
+        "median": 94.87,
+        "p95": 3760.3
+      }
+    }
+  },
+  "held_out_split": {
+    "base_qwen": {
+      "n": 120,
+      "mean_planning_score": 40.65,
+      "mean_answer_score": 40.83,
+      "strict_success_rate": 0.0417,
+      "numerical_correctness_rate": 0.0,
+      "numerical_n": 61,
+      "critical_error_rate": 0.5333,
+      "false_abstention_rate": 0.0,
+      "false_execution_rate": 0.1167,
+      "clarification_acc": 0.0,
+      "abstention_acc": 0.0,
+      "total_tokens": 324192,
+      "avg_tokens": 2701.6,
+      "median_tokens": 2707.0,
+      "slm_invocation_rate": 1.0,
+      "inference_latency_ms": {
+        "mean": 3655.05,
+        "median": 3427.03,
+        "p95": 5898.6
+      },
+      "workflow_latency_ms": {
+        "mean": 3655.27,
+        "median": 3427.19,
+        "p95": 5898.79
+      }
+    },
+    "integrated_engine": {
+      "n": 120,
+      "mean_planning_score": 64.12,
+      "mean_answer_score": 81.71,
+      "strict_success_rate": 0.6333,
+      "numerical_correctness_rate": 0.4754,
+      "numerical_n": 61,
+      "critical_error_rate": 0.0083,
+      "false_abstention_rate": 0.0333,
+      "false_execution_rate": 0.0167,
+      "clarification_acc": 1.0,
+      "abstention_acc": 0.75,
+      "total_tokens": 52177,
+      "avg_tokens": 434.8,
+      "median_tokens": 0.0,
+      "slm_invocation_rate": 0.1833,
+      "inference_latency_ms": {
+        "mean": 621.45,
+        "median": 0.0,
+        "p95": 3475.37
+      },
+      "workflow_latency_ms": {
+        "mean": 809.62,
+        "median": 103.41,
+        "p95": 3822.6
+      }
+    },
+    "deterministic_control": {
+      "n": 120,
+      "mean_planning_score": null,
+      "mean_answer_score": 82.46,
+      "strict_success_rate": 0.65,
+      "numerical_correctness_rate": 0.459,
+      "numerical_n": 61,
+      "critical_error_rate": 0.0083,
+      "false_abstention_rate": 0.0333,
+      "false_execution_rate": 0.0167,
+      "clarification_acc": 1.0,
+      "abstention_acc": 0.75,
+      "total_tokens": 0,
+      "avg_tokens": 0.0,
+      "median_tokens": 0.0,
+      "slm_invocation_rate": 0.0,
+      "inference_latency_ms": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "workflow_latency_ms": {
+        "mean": 189.29,
+        "median": 86.43,
+        "p95": 483.95
+      }
+    }
+  },
+  "track2_matched_evidence": {
+    "n": 83,
+    "base_mean_planning_score": 58.28,
+    "integrated_raw_mean_planning_score": 28.28,
+    "base_method_match_rate": 0.5663,
+    "integrated_raw_method_match_rate": 0.1446
+  },
+  "statistical_comparison": {
+    "bootstrap_answer_score_diff": {
+      "mean_diff_b_minus_a": 41.25,
+      "ci_95_low": 32.6831,
+      "ci_95_high": 49.3859,
+      "cohens_dz": 0.9511,
+      "excludes_zero": true
+    },
+    "bootstrap_planning_score_diff": {
+      "mean_diff_b_minus_a": 22.3646,
+      "ci_95_low": 16.029,
+      "ci_95_high": 28.9719,
+      "cohens_dz": 0.5742,
+      "excludes_zero": true
+    },
+    "bootstrap_strict_success_diff": {
+      "mean_diff_b_minus_a": 0.6208,
+      "ci_95_low": 0.5589,
+      "ci_95_high": 0.6902,
+      "cohens_dz": 1.234,
+      "excludes_zero": true
+    },
+    "mcnemar_strict_success": {
+      "both_pass": 6,
+      "b_only_pass": 151,
+      "a_only_pass": 2,
+      "both_fail": 81,
+      "chi2_approx": 143.1634,
+      "exact_binomial_p_value": 0.0
+    },
+    "paired_answer_test": {
+      "t_stat": 14.7342,
+      "t_p_value": 0.0,
+      "wilcoxon_p_value": 0.0
+    },
+    "paired_planning_test": {
+      "t_stat": 8.8948,
+      "t_p_value": 0.0,
+      "wilcoxon_p_value": 0.0
+    }
+  },
+  "by_category": {
+    "cat01_dataset_understanding": {
+      "n": 20,
+      "base_answer_mean": 39.5,
+      "integrated_answer_mean": 56.0,
+      "base_strict_rate": 0.05,
+      "integrated_strict_rate": 0.4,
+      "raw_p": 0.2351,
+      "holm_adjusted_p": 0.2351
+    },
+    "cat02_descriptive_stats": {
+      "n": 20,
+      "base_answer_mean": 33.25,
+      "integrated_answer_mean": 88.25,
+      "base_strict_rate": 0.0,
+      "integrated_strict_rate": 0.8,
+      "raw_p": 3e-06,
+      "holm_adjusted_p": 2.4e-05
+    },
+    "cat03_data_quality": {
+      "n": 20,
+      "base_answer_mean": 53.0,
+      "integrated_answer_mean": 96.0,
+      "base_strict_rate": 0.25,
+      "integrated_strict_rate": 0.95,
+      "raw_p": 0.002699,
+      "holm_adjusted_p": 0.013495
+    },
+    "cat04_distribution_probability": {
+      "n": 20,
+      "base_answer_mean": 53.0,
+      "integrated_answer_mean": 96.0,
+      "base_strict_rate": 0.0,
+      "integrated_strict_rate": 0.95,
+      "raw_p": 0.000408,
+      "holm_adjusted_p": 0.002448
+    },
+    "cat05_outlier_detection": {
+      "n": 20,
+      "base_answer_mean": 47.75,
+      "integrated_answer_mean": 65.0,
+      "base_strict_rate": 0.0,
+      "integrated_strict_rate": 0.0,
+      "raw_p": 0.00626,
+      "holm_adjusted_p": 0.02504
+    },
+    "cat06_correlation_association": {
+      "n": 20,
+      "base_answer_mean": 45.25,
+      "integrated_answer_mean": 71.0,
+      "base_strict_rate": 0.0,
+      "integrated_strict_rate": 0.35,
+      "raw_p": 0.006989,
+      "holm_adjusted_p": 0.02504
+    },
+    "cat07_group_hypothesis": {
+      "n": 20,
+      "base_answer_mean": 37.5,
+      "integrated_answer_mean": 87.25,
+      "base_strict_rate": 0.0,
+      "integrated_strict_rate": 0.7,
+      "raw_p": 0.0,
+      "holm_adjusted_p": 0.0
+    },
+    "cat08_regression_classification": {
+      "n": 20,
+      "base_answer_mean": 42.0,
+      "integrated_answer_mean": 68.25,
+      "base_strict_rate": 0.0,
+      "integrated_strict_rate": 0.3,
+      "raw_p": 0.011576,
+      "holm_adjusted_p": 0.02504
+    },
+    "cat09_time_series": {
+      "n": 20,
+      "base_answer_mean": 32.0,
+      "integrated_answer_mean": 91.25,
+      "base_strict_rate": 0.05,
+      "integrated_strict_rate": 0.9,
+      "raw_p": 2e-06,
+      "holm_adjusted_p": 2e-05
+    },
+    "cat10_multistep_exploratory": {
+      "n": 20,
+      "base_answer_mean": 42.0,
+      "integrated_answer_mean": 92.5,
+      "base_strict_rate": 0.05,
+      "integrated_strict_rate": 0.85,
+      "raw_p": 0.000106,
+      "holm_adjusted_p": 0.000742
+    },
+    "cat11_visualization_reporting": {
+      "n": 20,
+      "base_answer_mean": 64.5,
+      "integrated_answer_mean": 93.0,
+      "base_strict_rate": 0.0,
+      "integrated_strict_rate": 0.75,
+      "raw_p": 2e-06,
+      "holm_adjusted_p": 2e-05
+    },
+    "cat12_ambiguous_adversarial": {
+      "n": 20,
+      "base_answer_mean": 11.75,
+      "integrated_answer_mean": 92.0,
+      "base_strict_rate": 0.0,
+      "integrated_strict_rate": 0.9,
+      "raw_p": 0.0,
+      "holm_adjusted_p": 0.0
+    }
+  },
+  "calibration_base_qwen": {
+    "n": 240,
+    "mean_confidence": 0.2131,
+    "mean_strict_success": 0.0333,
+    "brier_score": 0.1888
+  },
+  "stability_20pct_3x": {
+    "cases": 48,
+    "base_decision_consistency": 1.0,
+    "integrated_plan_consistency": 1.0
+  }
+}

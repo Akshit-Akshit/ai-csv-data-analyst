@@ -1,0 +1,794 @@
+[
+  {
+    "case_id": "CASE_001",
+    "base": {
+      "case_id": "CASE_001",
+      "dataset_id": "dev_sales",
+      "configuration": "base_qwen",
+      "track": "track1",
+      "context_mode": "overflow_schema_sample_only",
+      "fits_4k_context": false,
+      "user_question": "Explain my dataset.",
+      "raw_response": "{\n  \"decision\": \"execute\",\n  \"intent\": \"explain dataset schema and sample data\",\n  \"target_columns\": [\n    \"Product_ID\",\n    \"Sale_Date\",\n    \"Sales_Rep\",\n    \"Region\",\n    \"Sales_Amount\",\n    \"Quantity_Sold\",\n    \"Product_Category\",\n    \"Unit_Cost\",\n    \"Unit_Price\",\n    \"Customer_Type\",\n    \"Discount\",\n    \"Payment_Method\",\n    \"Sales_Channel\",\n    \"Region_and_Sales_Rep\"\n  ],\n  \"proposed_method\": \"summarize schema and describe sample data structure based on provided metadata and rows\",\n  \"parameters\": {\n    \"row_count\": 1000,\n    \"columns\": 14,\n    \"sample_rows\": 5\n  },\n  \"numerical_findings\": {\n    \"distinct_approx\": {\n      \"Product_ID\": 100,\n      \"Sales_Amount\": 998,\n      \"Quantity_Sold\": 49,\n      \"Unit_Cost\": 998,\n      \"Unit_Price\": 1000,\n      \"Discount\": 31,\n      \"Payment_Method\": 3,\n      \"Region_and_Sales_Rep\": 20\n    }\n  },\n  \"explanation\": \"The dataset is a sales transaction log with 14 columns. The schema includes product identifiers (numeric), sale dates (categorical/text), sales representatives (categorical/text), regions (categorical/text), monetary values for amount and unit costs/price (numeric), quantities sold, customer types, discounts, payment methods, and sales channels. There are 5 sample rows provided to illustrate the data structure.\",\n  \"assumptions\": [\"The dataset is a standard transaction log format\", \"Column names match the metadata description exactly\", \"Sample rows represent valid records for analysis\"],\n  \"limitations\": [\"Full dataset (1000 rows) exceeds context window, only schema and 5 sample rows are available\", \"No numerical calculation or statistical summary can be performed without the full dataset\"]\n}",
+      "json_valid": true,
+      "parsed_response": {
+        "decision": "execute",
+        "intent": "explain dataset schema and sample data",
+        "target_columns": [
+          "Product_ID",
+          "Sale_Date",
+          "Sales_Rep",
+          "Region",
+          "Sales_Amount",
+          "Quantity_Sold",
+          "Product_Category",
+          "Unit_Cost",
+          "Unit_Price",
+          "Customer_Type",
+          "Discount",
+          "Payment_Method",
+          "Sales_Channel",
+          "Region_and_Sales_Rep"
+        ],
+        "proposed_method": "summarize schema and describe sample data structure based on provided metadata and rows",
+        "parameters": {
+          "row_count": 1000,
+          "columns": 14,
+          "sample_rows": 5
+        },
+        "numerical_findings": {
+          "distinct_approx": {
+            "Product_ID": 100,
+            "Sales_Amount": 998,
+            "Quantity_Sold": 49,
+            "Unit_Cost": 998,
+            "Unit_Price": 1000,
+            "Discount": 31,
+            "Payment_Method": 3,
+            "Region_and_Sales_Rep": 20
+          }
+        },
+        "explanation": "The dataset is a sales transaction log with 14 columns. The schema includes product identifiers (numeric), sale dates (categorical/text), sales representatives (categorical/text), regions (categorical/text), monetary values for amount and unit costs/price (numeric), quantities sold, customer types, discounts, payment methods, and sales channels. There are 5 sample rows provided to illustrate the data structure.",
+        "assumptions": [
+          "The dataset is a standard transaction log format",
+          "Column names match the metadata description exactly",
+          "Sample rows represent valid records for analysis"
+        ],
+        "limitations": [
+          "Full dataset (1000 rows) exceeds context window, only schema and 5 sample rows are available",
+          "No numerical calculation or statistical summary can be performed without the full dataset"
+        ]
+      },
+      "prompt_tokens": 1143,
+      "completion_tokens": 465,
+      "total_tokens": 1608,
+      "inference_latency_ms": 5349.75,
+      "total_workflow_latency_ms": 5350.03,
+      "error": null
+    },
+    "integrated": {
+      "case_id": "CASE_001",
+      "dataset_id": "dev_sales",
+      "configuration": "integrated_engine",
+      "track": "track1",
+      "fits_4k_context": false,
+      "user_question": "Explain my dataset.",
+      "slm_invoked": false,
+      "routing_reason": "Mode A: explicit dataset_understanding request",
+      "raw_qwen_calls": [],
+      "parsed_model_intent": null,
+      "proposed_columns": [],
+      "proposed_blueprint": null,
+      "proposed_parameters": {},
+      "plan_decision": "recommend_analysis",
+      "plan_source": "deterministic",
+      "fallback_triggered": false,
+      "fallback_changed_plan": false,
+      "executed_blueprints": [
+        "descriptive_stats_numeric",
+        "categorical_frequency"
+      ],
+      "executed_parameters": [
+        {
+          "variance_convention": "sample (ddof=1)",
+          "ddof": 1,
+          "quantile_method": "linear"
+        },
+        {
+          "top_n": 20
+        }
+      ],
+      "execution_statuses": [
+        "success",
+        "success"
+      ],
+      "result_validation_statuses": [
+        "valid",
+        "valid"
+      ],
+      "analyses": [
+        {
+          "analysis_id": "95bd46e38052",
+          "procedure_name": "descriptive_statistics",
+          "blueprint_id": "descriptive_stats_numeric",
+          "blueprint_version": "1.0.0",
+          "status": "success",
+          "input_references": {
+            "column": "Sales_Amount",
+            "total_rows": 1000
+          },
+          "parameters": {
+            "variance_convention": "sample (ddof=1)",
+            "ddof": 1,
+            "quantile_method": "linear"
+          },
+          "sample_size": 1000,
+          "outputs": {
+            "column": "Sales_Amount",
+            "count": 1000,
+            "total_rows": 1000,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "mean": 5019.26523,
+            "median": 5019.3,
+            "mode": 6116.75,
+            "mode_count": 2,
+            "min": 100.12,
+            "max": 9989.04,
+            "range": 9888.92,
+            "q1": 2550.2975,
+            "q2": 5019.3,
+            "q3": 7507.445,
+            "iqr": 4957.1475,
+            "sample_variance": 8104214.019602,
+            "sample_std_dev": 2846.790126,
+            "population_variance": 8096109.805583,
+            "population_std_dev": 2845.366375,
+            "skewness": 0.004116,
+            "excess_kurtosis": -1.20644,
+            "coefficient_of_variation": 0.567173,
+            "is_constant": false
+          },
+          "assumption_diagnostics": {
+            "is_constant": false,
+            "effective_n": 1000
+          },
+          "validation": {
+            "status": "valid",
+            "calculation_valid": true,
+            "method_applicable": true,
+            "assumptions_satisfied": true,
+            "evidence_strength": "strong",
+            "checks_passed": [
+              "finite_outputs",
+              "non_negative_sample_size",
+              "sample_size_accounting"
+            ],
+            "warnings": [],
+            "errors": []
+          },
+          "warnings": [],
+          "errors": [],
+          "execution_time_ms": 8.147,
+          "timestamp": "2026-12-06T18:39:02.874134+00:00"
+        },
+        {
+          "analysis_id": "d4ba526308fe",
+          "procedure_name": "frequency_analysis",
+          "blueprint_id": "categorical_frequency",
+          "blueprint_version": "1.0.0",
+          "status": "success",
+          "input_references": {
+            "column": "Sales_Rep",
+            "total_rows": 1000
+          },
+          "parameters": {
+            "top_n": 20
+          },
+          "sample_size": 1000,
+          "outputs": {
+            "column": "Sales_Rep",
+            "valid_count": 1000,
+            "missing_count": 0,
+            "cardinality": 5,
+            "mode": "David",
+            "mode_count": 222,
+            "mode_proportion": 0.222,
+            "shannon_entropy_bits": 2.315833,
+            "frequencies": [
+              {
+                "value": "David",
+                "count": 222,
+                "relative_frequency": 0.222,
+                "percentage": 22.2
+              },
+              {
+                "value": "Eve",
+                "count": 209,
+                "relative_frequency": 0.209,
+                "percentage": 20.9
+              },
+              {
+                "value": "Bob",
+                "count": 208,
+                "relative_frequency": 0.208,
+                "percentage": 20.8
+              },
+              {
+                "value": "Alice",
+                "count": 192,
+                "relative_frequency": 0.192,
+                "percentage": 19.2
+              },
+              {
+                "value": "Charlie",
+                "count": 169,
+                "relative_frequency": 0.169,
+                "percentage": 16.9
+              }
+            ],
+            "truncated": false
+          },
+          "assumption_diagnostics": {},
+          "validation": {
+            "status": "valid",
+            "calculation_valid": true,
+            "method_applicable": true,
+            "assumptions_satisfied": true,
+            "evidence_strength": "moderate",
+            "checks_passed": [
+              "finite_outputs",
+              "non_negative_sample_size",
+              "sample_size_accounting"
+            ],
+            "warnings": [],
+            "errors": []
+          },
+          "warnings": [],
+          "errors": [],
+          "execution_time_ms": 1.41,
+          "timestamp": "2026-12-06T18:39:02.875696+00:00"
+        }
+      ],
+      "visualizations": [
+        {
+          "blueprint_id": "descriptive_stats_numeric",
+          "chart_type": "histogram",
+          "col_x": "Sales_Amount",
+          "col_y": null,
+          "path": "/home/akshit/ai-csv-data-analyst/experiments/benchmark_base_vs_engine/results/raw/artifacts/e2c7014dbfd6_0_descriptive_stats_numeric.png"
+        },
+        {
+          "blueprint_id": "categorical_frequency",
+          "chart_type": "bar",
+          "col_x": "Sales_Rep",
+          "col_y": null,
+          "path": "/home/akshit/ai-csv-data-analyst/experiments/benchmark_base_vs_engine/results/raw/artifacts/e2c7014dbfd6_1_categorical_frequency.png"
+        }
+      ],
+      "quality_summary": {
+        "overall_score": 100.0,
+        "error_count": 0,
+        "warning_count": 0,
+        "statistical_anomaly_count": 0
+      },
+      "final_explanation": {
+        "summary": "Completed 2 validated analytical finding(s) for 'Explain my dataset.'.",
+        "key_findings": [
+          "descriptive_statistics (n=1000): column=Sales_Amount, count=1000, total_rows=1000, missing_count=0, invalid_count=0, mean=5019.26523",
+          "frequency_analysis (n=1000): column=Sales_Rep, valid_count=1000, missing_count=0, cardinality=5, mode=David, mode_count=222"
+        ],
+        "limitations": [
+          "Results reflect observed sample only; correlation does not imply causation."
+        ],
+        "next_steps": [
+          "Review data-quality warnings and inspect subgroup distributions if needed."
+        ],
+        "source": "deterministic"
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "inference_latency_ms": 0.0,
+      "python_execution_ms": 9.56,
+      "total_workflow_latency_ms": 181.89
+    }
+  },
+  {
+    "case_id": "CASE_002",
+    "base": {
+      "case_id": "CASE_002",
+      "dataset_id": "dev_boston",
+      "configuration": "base_qwen",
+      "track": "track1",
+      "context_mode": "overflow_schema_sample_only",
+      "fits_4k_context": false,
+      "user_question": "Explain the dataset.",
+      "raw_response": "{\n  \"decision\": \"execute\",\n  \"intent\": \"explain dataset\",\n  \"target_columns\": [\"CRIM\", \"ZN\", \"INDUS\", \"CHAS\", \"NOX\", \"RM\", \"AGE\", \"DIS\", \"RAD\", \"TAX\", \"PTRATIO\", \"B\", \"LSTAT\", \"MEDV\"],\n  \"proposed_method\": \"summarize dataset structure, sample data, and key observations based on the provided schema and 5 rows\",\n  \"parameters\": {\n    \"sample_data\": [\n      {\"CRIM\": 0.00632, \"ZN\": 18.00, \"INDUS\": 2.31, \"CHAS\": 0, \"NOX\": 0.538, \"RM\": 6.575, \"AGE\": 65.2, \"DIS\": 4.09, \"RAD\": 1, \"TAX\": 296.0, \"PTRATIO\": 15.3, \"B\": 396.9, \"LSTAT\": 4.98, \"MEDV\": 24.0}\n    ],\n    \"column_stats\": {\n      \"CRIM\": {\"min\": 0.00632, \"max\": 0.06905, \"mean\": 0.03237},\n      \"ZN\": {\"min\": 0.0, \"max\": 18.0, \"mean\": 0.0}\n    }\n  },\n  \"numerical_findings\": {\n    \"CRIM\": \"Values range from 0.006 to 0.069; mean is ~0.032\",\n    \"ZN\": \"Values are mostly 0 (missing_count=0); distinct values approx 26\",\n    \"INDUS\": \"Values range from 2.18 to 7.07; mean ~4.5\",\n    \"CHAS\": \"All values are 0 (distinct_approx=2)\",\n    \"NOX\": \"Values range from 0.458 to 0.538; distinct_approx=81\"\n  },\n  \"explanation\": \"The dataset is a Boston Housing Census data set with 14 columns. The CRIM column contains binary indicators (0 or 1) but the provided sample shows decimal values (0.00632), suggesting this might be a scaled or normalized version, or the 'CRIM' column in the metadata description was mislabeled as numeric while the actual data is binary. The ZN column has no missing values and contains mostly zeros. INDUS, CHAS, NOX, RM, AGE, DIS, RAD, TAX, PTRATIO, B, LSTAT, and MEDV are all numeric with distinct counts ranging from 2 to 455.\",\n  \"assumptions\": [\"The 'CRIM' column in the metadata description is likely a mislabeling of the binary indicator column (0/1), as the sample data shows decimal values. The 'ZN' column has no missing values and appears to be a binary or categorical variable with mostly zeros.\", \"The provided 5 rows are representative samples, not the full dataset.\", \"All numeric columns in the metadata description have distinct counts > 2, indicating they are likely continuous variables rather than binary indicators.\", \"The sample data shows CRIM values that are decimals (e.g., 0.00632), which contradicts the 'numeric' type_hint for CRIM if interpreted as a binary indicator. This discrepancy needs clarification.\", \"The dataset size is 506 rows, but only 5 samples are provided, making it impossible to calculate statistics like mean or standard deviation for all columns without the full dataset.\"],\n  \"limitations\": [\"Only 5 sample rows are provided, insufficient for statistical analysis of the entire dataset.\", \"The 'CRIM' column in the metadata description is labeled 'numeric' but the sample data shows decimal values (0.00632), which contradicts a binary indicator variable. This suggests either the column is actually binary and the metadata is wrong, or it is a scaled continuous variable. Without the full dataset, we cannot confirm this.\", \"The ZN column has no missing values but contains mostly zeros; its exact nature (binary vs. categorical) cannot be determined from 5 samples.\", \"Calculating mean, median, or standard deviation for all columns requires the full 506 rows of data.\",\n  \"confidence_score\"",
+      "json_valid": false,
+      "parsed_response": null,
+      "prompt_tokens": 1122,
+      "completion_tokens": 1024,
+      "total_tokens": 2146,
+      "inference_latency_ms": 6945.48,
+      "total_workflow_latency_ms": 6945.69,
+      "error": null
+    },
+    "integrated": {
+      "case_id": "CASE_002",
+      "dataset_id": "dev_boston",
+      "configuration": "integrated_engine",
+      "track": "track1",
+      "fits_4k_context": false,
+      "user_question": "Explain the dataset.",
+      "slm_invoked": false,
+      "routing_reason": "Mode A: explicit dataset_understanding request",
+      "raw_qwen_calls": [],
+      "parsed_model_intent": null,
+      "proposed_columns": [],
+      "proposed_blueprint": null,
+      "proposed_parameters": {},
+      "plan_decision": "recommend_analysis",
+      "plan_source": "deterministic",
+      "fallback_triggered": false,
+      "fallback_changed_plan": false,
+      "executed_blueprints": [
+        "descriptive_stats_numeric",
+        "categorical_frequency"
+      ],
+      "executed_parameters": [
+        {
+          "variance_convention": "sample (ddof=1)",
+          "ddof": 1,
+          "quantile_method": "linear"
+        },
+        {
+          "top_n": 20
+        }
+      ],
+      "execution_statuses": [
+        "success",
+        "success"
+      ],
+      "result_validation_statuses": [
+        "valid",
+        "valid"
+      ],
+      "analyses": [
+        {
+          "analysis_id": "c8b5e8a7d39c",
+          "procedure_name": "descriptive_statistics",
+          "blueprint_id": "descriptive_stats_numeric",
+          "blueprint_version": "1.0.0",
+          "status": "success",
+          "input_references": {
+            "column": "CRIM",
+            "total_rows": 506
+          },
+          "parameters": {
+            "variance_convention": "sample (ddof=1)",
+            "ddof": 1,
+            "quantile_method": "linear"
+          },
+          "sample_size": 506,
+          "outputs": {
+            "column": "CRIM",
+            "count": 506,
+            "total_rows": 506,
+            "missing_count": 0,
+            "invalid_count": 0,
+            "mean": 3.613524,
+            "median": 0.25651,
+            "mode": 0.01501,
+            "mode_count": 2,
+            "min": 0.00632,
+            "max": 88.9762,
+            "range": 88.96988,
+            "q1": 0.082045,
+            "q2": 0.25651,
+            "q3": 3.677083,
+            "iqr": 3.595038,
+            "sample_variance": 73.986578,
+            "sample_std_dev": 8.601545,
+            "population_variance": 73.84036,
+            "population_std_dev": 8.593041,
+            "skewness": 5.223149,
+            "excess_kurtosis": 37.130509,
+            "coefficient_of_variation": 2.380376,
+            "is_constant": false
+          },
+          "assumption_diagnostics": {
+            "is_constant": false,
+            "effective_n": 506
+          },
+          "validation": {
+            "status": "valid",
+            "calculation_valid": true,
+            "method_applicable": true,
+            "assumptions_satisfied": true,
+            "evidence_strength": "strong",
+            "checks_passed": [
+              "finite_outputs",
+              "non_negative_sample_size",
+              "sample_size_accounting"
+            ],
+            "warnings": [],
+            "errors": []
+          },
+          "warnings": [],
+          "errors": [],
+          "execution_time_ms": 5.212,
+          "timestamp": "2026-12-06T18:39:09.998275+00:00"
+        },
+        {
+          "analysis_id": "bfaca90113b0",
+          "procedure_name": "frequency_analysis",
+          "blueprint_id": "categorical_frequency",
+          "blueprint_version": "1.0.0",
+          "status": "success",
+          "input_references": {
+            "column": "CHAS",
+            "total_rows": 506
+          },
+          "parameters": {
+            "top_n": 20
+          },
+          "sample_size": 506,
+          "outputs": {
+            "column": "CHAS",
+            "valid_count": 506,
+            "missing_count": 0,
+            "cardinality": 2,
+            "mode": "0",
+            "mode_count": 471,
+            "mode_proportion": 0.93083,
+            "shannon_entropy_bits": 0.362818,
+            "frequencies": [
+              {
+                "value": "0",
+                "count": 471,
+                "relative_frequency": 0.93083,
+                "percentage": 93.083
+              },
+              {
+                "value": "1",
+                "count": 35,
+                "relative_frequency": 0.06917,
+                "percentage": 6.917
+              }
+            ],
+            "truncated": false
+          },
+          "assumption_diagnostics": {},
+          "validation": {
+            "status": "valid",
+            "calculation_valid": true,
+            "method_applicable": true,
+            "assumptions_satisfied": true,
+            "evidence_strength": "moderate",
+            "checks_passed": [
+              "finite_outputs",
+              "non_negative_sample_size",
+              "sample_size_accounting"
+            ],
+            "warnings": [],
+            "errors": []
+          },
+          "warnings": [],
+          "errors": [],
+          "execution_time_ms": 0.685,
+          "timestamp": "2026-12-06T18:39:09.999058+00:00"
+        }
+      ],
+      "visualizations": [
+        {
+          "blueprint_id": "descriptive_stats_numeric",
+          "chart_type": "histogram",
+          "col_x": "CRIM",
+          "col_y": null,
+          "path": "/home/akshit/ai-csv-data-analyst/experiments/benchmark_base_vs_engine/results/raw/artifacts/d0d878bf70d0_0_descriptive_stats_numeric.png"
+        },
+        {
+          "blueprint_id": "categorical_frequency",
+          "chart_type": "bar",
+          "col_x": "CHAS",
+          "col_y": null,
+          "path": "/home/akshit/ai-csv-data-analyst/experiments/benchmark_base_vs_engine/results/raw/artifacts/d0d878bf70d0_1_categorical_frequency.png"
+        }
+      ],
+      "quality_summary": {
+        "overall_score": 100.0,
+        "error_count": 0,
+        "warning_count": 0,
+        "statistical_anomaly_count": 8
+      },
+      "final_explanation": {
+        "summary": "Completed 2 validated analytical finding(s) for 'Explain the dataset.'.",
+        "key_findings": [
+          "descriptive_statistics (n=506): column=CRIM, count=506, total_rows=506, missing_count=0, invalid_count=0, mean=3.613524",
+          "frequency_analysis (n=506): column=CHAS, valid_count=506, missing_count=0, cardinality=2, mode=0, mode_count=471"
+        ],
+        "limitations": [
+          "Results reflect observed sample only; correlation does not imply causation."
+        ],
+        "next_steps": [
+          "Review data-quality warnings and inspect subgroup distributions if needed."
+        ],
+        "source": "deterministic"
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "inference_latency_ms": 0.0,
+      "python_execution_ms": 5.9,
+      "total_workflow_latency_ms": 189.19
+    }
+  },
+  {
+    "case_id": "CASE_003",
+    "base": {
+      "case_id": "CASE_003",
+      "dataset_id": "dev_month",
+      "configuration": "base_qwen",
+      "track": "track1",
+      "context_mode": "full_csv_serialized",
+      "fits_4k_context": true,
+      "user_question": "Describe my dataset.",
+      "raw_response": "{\n  \"date\": \"2022-12-31\",\n  \"value\": 58756473.6608,\n  \"currency\": \"USD\"\n}",
+      "json_valid": true,
+      "parsed_response": {
+        "date": "2022-12-31",
+        "value": 58756473.6608,
+        "currency": "USD"
+      },
+      "prompt_tokens": 2050,
+      "completion_tokens": 49,
+      "total_tokens": 2099,
+      "inference_latency_ms": 537.0,
+      "total_workflow_latency_ms": 537.15,
+      "error": null
+    },
+    "integrated": {
+      "case_id": "CASE_003",
+      "dataset_id": "dev_month",
+      "configuration": "integrated_engine",
+      "track": "track1",
+      "fits_4k_context": true,
+      "user_question": "Describe my dataset.",
+      "slm_invoked": false,
+      "routing_reason": "Mode A: explicit dataset_understanding request",
+      "raw_qwen_calls": [],
+      "parsed_model_intent": null,
+      "proposed_columns": [],
+      "proposed_blueprint": null,
+      "proposed_parameters": {},
+      "plan_decision": "recommend_analysis",
+      "plan_source": "deterministic",
+      "fallback_triggered": false,
+      "fallback_changed_plan": false,
+      "executed_blueprints": [
+        "descriptive_stats_numeric",
+        "categorical_frequency"
+      ],
+      "executed_parameters": [
+        {
+          "variance_convention": "sample (ddof=1)",
+          "ddof": 1,
+          "quantile_method": "linear"
+        },
+        {
+          "top_n": 20
+        }
+      ],
+      "execution_statuses": [
+        "success",
+        "success"
+      ],
+      "result_validation_statuses": [
+        "valid_with_warnings",
+        "valid_with_warnings"
+      ],
+      "analyses": [
+        {
+          "analysis_id": "383f5100a9b6",
+          "procedure_name": "descriptive_statistics",
+          "blueprint_id": "descriptive_stats_numeric",
+          "blueprint_version": "1.0.0",
+          "status": "success",
+          "input_references": {
+            "column": "Revenue",
+            "total_rows": 96
+          },
+          "parameters": {
+            "variance_convention": "sample (ddof=1)",
+            "ddof": 1,
+            "quantile_method": "linear"
+          },
+          "sample_size": 64,
+          "outputs": {
+            "column": "Revenue",
+            "count": 64,
+            "total_rows": 96,
+            "missing_count": 32,
+            "invalid_count": 0,
+            "mean": 32360452.259426,
+            "median": 32090875.09585,
+            "mode": 14021479.611678,
+            "mode_count": 1,
+            "min": 14021479.611678,
+            "max": 58756473.6608,
+            "range": 44734994.049122,
+            "q1": 22426546.786496,
+            "q2": 32090875.09585,
+            "q3": 39929985.08905,
+            "iqr": 17503438.302554,
+            "sample_variance": 135524488224953.27,
+            "sample_std_dev": 11641498.538631,
+            "population_variance": 133406918096438.38,
+            "population_std_dev": 11550191.258003,
+            "skewness": 0.273266,
+            "excess_kurtosis": -0.696812,
+            "coefficient_of_variation": 0.359745,
+            "is_constant": false
+          },
+          "assumption_diagnostics": {
+            "is_constant": false,
+            "effective_n": 64
+          },
+          "validation": {
+            "status": "valid_with_warnings",
+            "calculation_valid": true,
+            "method_applicable": true,
+            "assumptions_satisfied": true,
+            "evidence_strength": "strong",
+            "checks_passed": [
+              "finite_outputs",
+              "non_negative_sample_size",
+              "sample_size_accounting"
+            ],
+            "warnings": [
+              "Excluded 32 missing observation(s); effective n=64."
+            ],
+            "errors": []
+          },
+          "warnings": [
+            "Excluded 32 missing observation(s); effective n=64."
+          ],
+          "errors": [],
+          "execution_time_ms": 3.484,
+          "timestamp": "2026-12-06T18:39:10.722785+00:00"
+        },
+        {
+          "analysis_id": "182f1cf2088a",
+          "procedure_name": "frequency_analysis",
+          "blueprint_id": "categorical_frequency",
+          "blueprint_version": "1.0.0",
+          "status": "success",
+          "input_references": {
+            "column": "The_average_annual_payroll_of_the_region",
+            "total_rows": 96
+          },
+          "parameters": {
+            "top_n": 20
+          },
+          "sample_size": 64,
+          "outputs": {
+            "column": "The_average_annual_payroll_of_the_region",
+            "valid_count": 64,
+            "missing_count": 32,
+            "cardinality": 6,
+            "mode": "30024676",
+            "mode_count": 12,
+            "mode_proportion": 0.1875,
+            "shannon_entropy_bits": 2.514098,
+            "frequencies": [
+              {
+                "value": "30024676",
+                "count": 12,
+                "relative_frequency": 0.1875,
+                "percentage": 18.75
+              },
+              {
+                "value": "27828571",
+                "count": 12,
+                "relative_frequency": 0.1875,
+                "percentage": 18.75
+              },
+              {
+                "value": "27406473",
+                "count": 12,
+                "relative_frequency": 0.1875,
+                "percentage": 18.75
+              },
+              {
+                "value": "28197847",
+                "count": 12,
+                "relative_frequency": 0.1875,
+                "percentage": 18.75
+              },
+              {
+                "value": "29878525",
+                "count": 12,
+                "relative_frequency": 0.1875,
+                "percentage": 18.75
+              },
+              {
+                "value": "29044998",
+                "count": 4,
+                "relative_frequency": 0.0625,
+                "percentage": 6.25
+              }
+            ],
+            "truncated": false
+          },
+          "assumption_diagnostics": {},
+          "validation": {
+            "status": "valid_with_warnings",
+            "calculation_valid": true,
+            "method_applicable": true,
+            "assumptions_satisfied": true,
+            "evidence_strength": "moderate",
+            "checks_passed": [
+              "finite_outputs",
+              "non_negative_sample_size",
+              "sample_size_accounting"
+            ],
+            "warnings": [
+              "Excluded 32 missing observation(s); effective n=64."
+            ],
+            "errors": []
+          },
+          "warnings": [
+            "Excluded 32 missing observation(s); effective n=64."
+          ],
+          "errors": [],
+          "execution_time_ms": 0.899,
+          "timestamp": "2026-12-06T18:39:10.723827+00:00"
+        }
+      ],
+      "visualizations": [
+        {
+          "blueprint_id": "descriptive_stats_numeric",
+          "chart_type": "histogram",
+          "col_x": "Revenue",
+          "col_y": null,
+          "path": "/home/akshit/ai-csv-data-analyst/experiments/benchmark_base_vs_engine/results/raw/artifacts/e76109824ea5_0_descriptive_stats_numeric.png"
+        },
+        {
+          "blueprint_id": "categorical_frequency",
+          "chart_type": "bar",
+          "col_x": "The_average_annual_payroll_of_the_region",
+          "col_y": null,
+          "path": "/home/akshit/ai-csv-data-analyst/experiments/benchmark_base_vs_engine/results/raw/artifacts/e76109824ea5_1_categorical_frequency.png"
+        }
+      ],
+      "quality_summary": {
+        "overall_score": 82.67,
+        "error_count": 0,
+        "warning_count": 4,
+        "statistical_anomaly_count": 2
+      },
+      "final_explanation": {
+        "summary": "Completed 2 validated analytical finding(s) for 'Describe my dataset.'.",
+        "key_findings": [
+          "descriptive_statistics (n=64): column=Revenue, count=64, total_rows=96, missing_count=32, invalid_count=0, mean=32360452.259426",
+          "frequency_analysis (n=64): column=The_average_annual_payroll_of_the_region, valid_count=64, missing_count=32, cardinality=6, mode=30024676, mode_count=12"
+        ],
+        "limitations": [
+          "Excluded 32 missing observation(s); effective n=64.",
+          "Excluded 32 missing observation(s); effective n=64."
+        ],
+        "next_steps": [
+          "Review data-quality warnings and inspect subgroup distributions if needed."
+        ],
+        "source": "deterministic"
+      },
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "inference_latency_ms": 0.0,
+      "python_execution_ms": 4.38,
+      "total_workflow_latency_ms": 118.58
+    }
+  }
+]

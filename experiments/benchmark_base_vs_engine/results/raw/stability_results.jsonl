@@ -1,0 +1,144 @@
+{"case_id": "CASE_001", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3055.83, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 128.94}
+{"case_id": "CASE_001", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2926.94, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 130.02}
+{"case_id": "CASE_001", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2910.48, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 159.48}
+{"case_id": "CASE_006", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2586.11, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 61.22}
+{"case_id": "CASE_006", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2456.82, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 81.75}
+{"case_id": "CASE_006", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2450.35, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 72.14}
+{"case_id": "CASE_011", "repeat": 1, "base_decision": "execute", "base_latency_ms": 5907.84, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 67.43}
+{"case_id": "CASE_011", "repeat": 2, "base_decision": "execute", "base_latency_ms": 5764.22, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 83.17}
+{"case_id": "CASE_011", "repeat": 3, "base_decision": "execute", "base_latency_ms": 5788.23, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 60.58}
+{"case_id": "CASE_016", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2983.04, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 61.54}
+{"case_id": "CASE_016", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2847.4, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 87.31}
+{"case_id": "CASE_016", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2847.49, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 65.72}
+{"case_id": "CASE_021", "repeat": 1, "base_decision": null, "base_latency_ms": 4864.72, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 75.58}
+{"case_id": "CASE_021", "repeat": 2, "base_decision": null, "base_latency_ms": 4747.87, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 77.33}
+{"case_id": "CASE_021", "repeat": 3, "base_decision": null, "base_latency_ms": 4753.57, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 177.86}
+{"case_id": "CASE_026", "repeat": 1, "base_decision": "execute", "base_latency_ms": 4626.02, "int_decision": "recommend_analysis", "int_blueprints": ["bivariate_correlation"], "int_latency_ms": 93.71}
+{"case_id": "CASE_026", "repeat": 2, "base_decision": "execute", "base_latency_ms": 4530.33, "int_decision": "recommend_analysis", "int_blueprints": ["bivariate_correlation"], "int_latency_ms": 90.23}
+{"case_id": "CASE_026", "repeat": 3, "base_decision": "execute", "base_latency_ms": 4513.69, "int_decision": "recommend_analysis", "int_blueprints": ["bivariate_correlation"], "int_latency_ms": 86.5}
+{"case_id": "CASE_031", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2384.69, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 99.8}
+{"case_id": "CASE_031", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2235.65, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 60.52}
+{"case_id": "CASE_031", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2233.0, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 86.04}
+{"case_id": "CASE_036", "repeat": 1, "base_decision": null, "base_latency_ms": 5371.18, "int_decision": "recommend_analysis", "int_blueprints": ["linear_regression"], "int_latency_ms": 4151.02}
+{"case_id": "CASE_036", "repeat": 2, "base_decision": null, "base_latency_ms": 5280.6, "int_decision": "recommend_analysis", "int_blueprints": ["linear_regression"], "int_latency_ms": 3988.72}
+{"case_id": "CASE_036", "repeat": 3, "base_decision": null, "base_latency_ms": 5272.83, "int_decision": "recommend_analysis", "int_blueprints": ["linear_regression"], "int_latency_ms": 3996.76}
+{"case_id": "CASE_041", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3651.94, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 156.16}
+{"case_id": "CASE_041", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3522.88, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 117.23}
+{"case_id": "CASE_041", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3535.74, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 133.82}
+{"case_id": "CASE_046", "repeat": 1, "base_decision": null, "base_latency_ms": 5466.18, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 60.15}
+{"case_id": "CASE_046", "repeat": 2, "base_decision": null, "base_latency_ms": 5344.43, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 129.71}
+{"case_id": "CASE_046", "repeat": 3, "base_decision": null, "base_latency_ms": 5320.87, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 62.37}
+{"case_id": "CASE_051", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2782.08, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 93.31}
+{"case_id": "CASE_051", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2636.04, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 72.44}
+{"case_id": "CASE_051", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2627.85, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 71.69}
+{"case_id": "CASE_056", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3010.59, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.35}
+{"case_id": "CASE_056", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2887.62, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.34}
+{"case_id": "CASE_056", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2879.36, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.31}
+{"case_id": "CASE_061", "repeat": 1, "base_decision": null, "base_latency_ms": 5994.25, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 99.71}
+{"case_id": "CASE_061", "repeat": 2, "base_decision": null, "base_latency_ms": 5817.57, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 86.24}
+{"case_id": "CASE_061", "repeat": 3, "base_decision": null, "base_latency_ms": 5835.85, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 95.15}
+{"case_id": "CASE_066", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2849.65, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.45}
+{"case_id": "CASE_066", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2685.08, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.43}
+{"case_id": "CASE_066", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2697.42, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.46}
+{"case_id": "CASE_071", "repeat": 1, "base_decision": null, "base_latency_ms": 5540.92, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 102.14}
+{"case_id": "CASE_071", "repeat": 2, "base_decision": null, "base_latency_ms": 5362.22, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 85.86}
+{"case_id": "CASE_071", "repeat": 3, "base_decision": null, "base_latency_ms": 5356.41, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 103.68}
+{"case_id": "CASE_076", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3589.16, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.44}
+{"case_id": "CASE_076", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3444.54, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.45}
+{"case_id": "CASE_076", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3454.01, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.44}
+{"case_id": "CASE_081", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3609.74, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 84.83}
+{"case_id": "CASE_081", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3452.67, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 92.3}
+{"case_id": "CASE_081", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3460.99, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 81.54}
+{"case_id": "CASE_086", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2887.78, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.45}
+{"case_id": "CASE_086", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2730.18, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.46}
+{"case_id": "CASE_086", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2718.78, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.47}
+{"case_id": "CASE_091", "repeat": 1, "base_decision": "execute", "base_latency_ms": 4038.34, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.23}
+{"case_id": "CASE_091", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3838.23, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.46}
+{"case_id": "CASE_091", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3855.6, "int_decision": "abstain", "int_blueprints": [], "int_latency_ms": 0.39}
+{"case_id": "CASE_096", "repeat": 1, "base_decision": "execute", "base_latency_ms": 4807.86, "int_decision": "recommend_analysis", "int_blueprints": ["logistic_regression"], "int_latency_ms": 2493.83}
+{"case_id": "CASE_096", "repeat": 2, "base_decision": "execute", "base_latency_ms": 4686.39, "int_decision": "recommend_analysis", "int_blueprints": ["logistic_regression"], "int_latency_ms": 2313.63}
+{"case_id": "CASE_096", "repeat": 3, "base_decision": "execute", "base_latency_ms": 4687.17, "int_decision": "recommend_analysis", "int_blueprints": ["logistic_regression"], "int_latency_ms": 2356.05}
+{"case_id": "CASE_101", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2903.38, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 82.91}
+{"case_id": "CASE_101", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2736.09, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 94.9}
+{"case_id": "CASE_101", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2723.97, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 81.68}
+{"case_id": "CASE_106", "repeat": 1, "base_decision": null, "base_latency_ms": 6165.24, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 391.24}
+{"case_id": "CASE_106", "repeat": 2, "base_decision": null, "base_latency_ms": 5832.58, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 350.32}
+{"case_id": "CASE_106", "repeat": 3, "base_decision": null, "base_latency_ms": 5783.4, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 343.67}
+{"case_id": "CASE_111", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3328.11, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 138.45}
+{"case_id": "CASE_111", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3208.68, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 132.59}
+{"case_id": "CASE_111", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3200.06, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 226.21}
+{"case_id": "CASE_116", "repeat": 1, "base_decision": "execute", "base_latency_ms": 5053.7, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.24}
+{"case_id": "CASE_116", "repeat": 2, "base_decision": "execute", "base_latency_ms": 4912.58, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.39}
+{"case_id": "CASE_116", "repeat": 3, "base_decision": "execute", "base_latency_ms": 4909.77, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.59}
+{"case_id": "CASE_121", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2079.89, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 138.96}
+{"case_id": "CASE_121", "repeat": 2, "base_decision": "execute", "base_latency_ms": 1933.7, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 181.61}
+{"case_id": "CASE_121", "repeat": 3, "base_decision": "execute", "base_latency_ms": 1946.23, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 143.37}
+{"case_id": "CASE_126", "repeat": 1, "base_decision": null, "base_latency_ms": 3085.1, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 4817.58}
+{"case_id": "CASE_126", "repeat": 2, "base_decision": null, "base_latency_ms": 2747.89, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 4514.75}
+{"case_id": "CASE_126", "repeat": 3, "base_decision": null, "base_latency_ms": 2756.5, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 4571.93}
+{"case_id": "CASE_131", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2615.38, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 4144.41}
+{"case_id": "CASE_131", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2504.17, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 3922.66}
+{"case_id": "CASE_131", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2503.95, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric", "categorical_frequency"], "int_latency_ms": 3905.46}
+{"case_id": "CASE_136", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3700.47, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 84.64}
+{"case_id": "CASE_136", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3534.71, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 95.39}
+{"case_id": "CASE_136", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3525.36, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 80.9}
+{"case_id": "CASE_141", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2324.53, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 134.34}
+{"case_id": "CASE_141", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2161.24, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 142.9}
+{"case_id": "CASE_141", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2171.86, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 237.31}
+{"case_id": "CASE_146", "repeat": 1, "base_decision": "execute", "base_latency_ms": 4117.22, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.22}
+{"case_id": "CASE_146", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3874.61, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.26}
+{"case_id": "CASE_146", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3902.46, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.32}
+{"case_id": "CASE_151", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3277.04, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 141.53}
+{"case_id": "CASE_151", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3130.75, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 154.99}
+{"case_id": "CASE_151", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3136.88, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 141.33}
+{"case_id": "CASE_156", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2859.71, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 153.62}
+{"case_id": "CASE_156", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2478.59, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 145.69}
+{"case_id": "CASE_156", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2488.93, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 158.96}
+{"case_id": "CASE_161", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3490.75, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 308.72}
+{"case_id": "CASE_161", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3369.75, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 221.5}
+{"case_id": "CASE_161", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3383.45, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 135.08}
+{"case_id": "CASE_166", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3230.48, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 58.03}
+{"case_id": "CASE_166", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3002.46, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 72.38}
+{"case_id": "CASE_166", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3004.02, "int_decision": "recommend_analysis", "int_blueprints": ["outlier_detection"], "int_latency_ms": 61.47}
+{"case_id": "CASE_171", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3984.54, "int_decision": "recommend_analysis", "int_blueprints": ["categorical_frequency"], "int_latency_ms": 66.9}
+{"case_id": "CASE_171", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3850.07, "int_decision": "recommend_analysis", "int_blueprints": ["categorical_frequency"], "int_latency_ms": 63.43}
+{"case_id": "CASE_171", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3817.05, "int_decision": "recommend_analysis", "int_blueprints": ["categorical_frequency"], "int_latency_ms": 105.88}
+{"case_id": "CASE_176", "repeat": 1, "base_decision": "execute", "base_latency_ms": 4542.76, "int_decision": "recommend_analysis", "int_blueprints": ["chi_square_independence"], "int_latency_ms": 16.41}
+{"case_id": "CASE_176", "repeat": 2, "base_decision": "execute", "base_latency_ms": 4355.74, "int_decision": "recommend_analysis", "int_blueprints": ["chi_square_independence"], "int_latency_ms": 15.28}
+{"case_id": "CASE_176", "repeat": 3, "base_decision": "execute", "base_latency_ms": 4370.74, "int_decision": "recommend_analysis", "int_blueprints": ["chi_square_independence"], "int_latency_ms": 9.32}
+{"case_id": "CASE_181", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3090.51, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 93.06}
+{"case_id": "CASE_181", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2911.36, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 74.92}
+{"case_id": "CASE_181", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2910.57, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 88.79}
+{"case_id": "CASE_186", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3029.58, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 82.59}
+{"case_id": "CASE_186", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2764.86, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 75.35}
+{"case_id": "CASE_186", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2795.8, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 71.57}
+{"case_id": "CASE_191", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2999.78, "int_decision": "recommend_analysis", "int_blueprints": ["logistic_regression"], "int_latency_ms": 3443.47}
+{"case_id": "CASE_191", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2883.28, "int_decision": "recommend_analysis", "int_blueprints": ["logistic_regression"], "int_latency_ms": 3363.45}
+{"case_id": "CASE_191", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2885.22, "int_decision": "recommend_analysis", "int_blueprints": ["logistic_regression"], "int_latency_ms": 3291.98}
+{"case_id": "CASE_196", "repeat": 1, "base_decision": null, "base_latency_ms": 3651.19, "int_decision": "recommend_analysis", "int_blueprints": ["linear_regression"], "int_latency_ms": 3703.73}
+{"case_id": "CASE_196", "repeat": 2, "base_decision": null, "base_latency_ms": 3286.44, "int_decision": "recommend_analysis", "int_blueprints": ["linear_regression"], "int_latency_ms": 3583.43}
+{"case_id": "CASE_196", "repeat": 3, "base_decision": null, "base_latency_ms": 3254.53, "int_decision": "recommend_analysis", "int_blueprints": ["linear_regression"], "int_latency_ms": 3519.28}
+{"case_id": "CASE_201", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2817.63, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 2394.02}
+{"case_id": "CASE_201", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2760.13, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 2254.19}
+{"case_id": "CASE_201", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2744.63, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 2254.32}
+{"case_id": "CASE_206", "repeat": 1, "base_decision": null, "base_latency_ms": 3488.95, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 550.94}
+{"case_id": "CASE_206", "repeat": 2, "base_decision": null, "base_latency_ms": 3107.99, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 411.22}
+{"case_id": "CASE_206", "repeat": 3, "base_decision": null, "base_latency_ms": 3079.38, "int_decision": "recommend_analysis", "int_blueprints": ["time_series_trend"], "int_latency_ms": 439.31}
+{"case_id": "CASE_211", "repeat": 1, "base_decision": null, "base_latency_ms": 3138.5, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 3087.45}
+{"case_id": "CASE_211", "repeat": 2, "base_decision": null, "base_latency_ms": 2797.66, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 3160.3}
+{"case_id": "CASE_211", "repeat": 3, "base_decision": null, "base_latency_ms": 2792.45, "int_decision": "recommend_analysis", "int_blueprints": ["correlation_matrix"], "int_latency_ms": 3121.1}
+{"case_id": "CASE_216", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3686.46, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 94.49}
+{"case_id": "CASE_216", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3299.52, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 88.25}
+{"case_id": "CASE_216", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3303.29, "int_decision": "recommend_analysis", "int_blueprints": ["group_comparison"], "int_latency_ms": 111.71}
+{"case_id": "CASE_221", "repeat": 1, "base_decision": "execute", "base_latency_ms": 2158.57, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 3243.6}
+{"case_id": "CASE_221", "repeat": 2, "base_decision": "execute", "base_latency_ms": 2020.31, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 2925.98}
+{"case_id": "CASE_221", "repeat": 3, "base_decision": "execute", "base_latency_ms": 2027.16, "int_decision": "recommend_analysis", "int_blueprints": ["distribution_analysis"], "int_latency_ms": 2886.94}
+{"case_id": "CASE_226", "repeat": 1, "base_decision": null, "base_latency_ms": 3626.02, "int_decision": "recommend_analysis", "int_blueprints": ["bivariate_correlation"], "int_latency_ms": 198.05}
+{"case_id": "CASE_226", "repeat": 2, "base_decision": null, "base_latency_ms": 3204.06, "int_decision": "recommend_analysis", "int_blueprints": ["bivariate_correlation"], "int_latency_ms": 267.26}
+{"case_id": "CASE_226", "repeat": 3, "base_decision": null, "base_latency_ms": 3202.04, "int_decision": "recommend_analysis", "int_blueprints": ["bivariate_correlation"], "int_latency_ms": 200.1}
+{"case_id": "CASE_231", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3175.74, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.37}
+{"case_id": "CASE_231", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3022.92, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.28}
+{"case_id": "CASE_231", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3036.49, "int_decision": "request_information", "int_blueprints": [], "int_latency_ms": 0.29}
+{"case_id": "CASE_236", "repeat": 1, "base_decision": "execute", "base_latency_ms": 3975.16, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 223.19}
+{"case_id": "CASE_236", "repeat": 2, "base_decision": "execute", "base_latency_ms": 3822.97, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 306.29}
+{"case_id": "CASE_236", "repeat": 3, "base_decision": "execute", "base_latency_ms": 3781.35, "int_decision": "recommend_analysis", "int_blueprints": ["descriptive_stats_numeric"], "int_latency_ms": 158.34}

@@ -1,0 +1,19 @@
+{
+  "ollama_version": "0.40.8",
+  "endpoint": "http://127.0.0.1:11434/v1",
+  "model_name": "qwen3.5:0.8b",
+  "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+  "size_bytes": 1322069277,
+  "parameter_size": "752.39M",
+  "quantization_level": "Q8_0",
+  "family": "qwen35",
+  "context_length_model": 262144,
+  "vram_default_num_ctx": 4096,
+  "inference_options": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_tokens": 1024,
+    "reasoning_effort": "none"
+  }
+}
