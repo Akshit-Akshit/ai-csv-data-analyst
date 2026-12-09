@@ -43,6 +43,7 @@ class ProfilingConfig:
 
     # Datetime options
     datetime_formats: tuple[str, ...] | None = None
+    per_column_date_formats: dict[str, str] = field(default_factory=dict)
 
     # Thresholds
     high_cardinality_threshold: float = 0.2

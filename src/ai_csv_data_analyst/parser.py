@@ -233,7 +233,7 @@ def parse_numeric_auditable(
 # Datetime patterns
 _ISO_DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
 _ISO_DATETIME_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?$")
-_SLASH_DATE_RE = re.compile(r"^(\d{1,4})[/-](\d{1,2})[/-](\d{1,4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$")
+_SLASH_DATE_RE = re.compile(r"^(\d{1,4})[./-](\d{1,2})[./-](\d{1,4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$")
 
 
 def parse_datetime_auditable(
@@ -334,8 +334,20 @@ def parse_datetime_auditable(
         # If p3 is 4-digit year: e.g. D/M/YYYY or M/D/YYYY
         if p3 >= 1000:
             year = p3
+            if p1 == p2 and 1 <= p1 <= 12:
+                try:
+                    dt = datetime(year, p1, p2)
+                    return ParseResult(
+                        is_valid=True,
+                        parsed_value=dt,
+                        raw_value=raw_str,
+                        category=ValueCategory.VALID,
+                        rule_applied="symmetric_date",
+                    )
+                except ValueError:
+                    pass
             # Ambiguity check: both p1 and p2 <= 12
-            if 1 <= p1 <= 12 and 1 <= p2 <= 12 and p1 != p2:
+            elif 1 <= p1 <= 12 and 1 <= p2 <= 12 and p1 != p2:
                 # Ambiguous: could be DD/MM/YYYY or MM/DD/YYYY
                 try:
                     dt_mdy = datetime(year, p1, p2)

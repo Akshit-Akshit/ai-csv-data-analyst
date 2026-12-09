@@ -28,6 +28,7 @@ from ai_csv_data_analyst.diagnostics import (
     StructuralDiagnostic,
     ValueCategory,
 )
+from ai_csv_data_analyst.interfaces.api import AnalyticalSession, analyze_csv
 from ai_csv_data_analyst.loader import (
     LoadedCSV,
     LoadError,
@@ -56,6 +57,8 @@ from ai_csv_data_analyst.types_and_roles import (
 
 __all__ = [
     "load_csv",
+    "AnalyticalSession",
+    "analyze_csv",
     "LoadedCSV",
     "LoadError",
     "profile_csv",

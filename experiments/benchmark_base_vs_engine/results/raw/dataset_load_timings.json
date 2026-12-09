@@ -1,0 +1,38 @@
+{
+  "dev_sales": {
+    "load_profile_quality_ms": 128.75
+  },
+  "dev_boston": {
+    "load_profile_quality_ms": 103.22
+  },
+  "dev_month": {
+    "load_profile_quality_ms": 9.7
+  },
+  "dev_syn_clean": {
+    "load_profile_quality_ms": 7.37
+  },
+  "val_telco": {
+    "load_profile_quality_ms": 1511.2
+  },
+  "val_movies": {
+    "load_profile_quality_ms": 1421.35
+  },
+  "val_syn_ts": {
+    "load_profile_quality_ms": 6.86
+  },
+  "val_syn_nonlin": {
+    "load_profile_quality_ms": 8.49
+  },
+  "ho_netflix": {
+    "load_profile_quality_ms": 1166.11
+  },
+  "ho_hdhi": {
+    "load_profile_quality_ms": 9518.96
+  },
+  "ho_titanic": {
+    "load_profile_quality_ms": 288.15
+  },
+  "ho_syn_dirty": {
+    "load_profile_quality_ms": 8.75
+  }
+}

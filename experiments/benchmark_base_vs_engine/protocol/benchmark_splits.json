@@ -1,0 +1,24 @@
+{
+  "benchmark_version": "1.0.0",
+  "total_cases": 240,
+  "splits": {
+    "development": 60,
+    "validation": 60,
+    "held_out": 120
+  },
+  "track2_matched_evidence_cases": 83,
+  "categories": [
+    "cat01_dataset_understanding",
+    "cat02_descriptive_stats",
+    "cat03_data_quality",
+    "cat04_distribution_probability",
+    "cat05_outlier_detection",
+    "cat06_correlation_association",
+    "cat07_group_hypothesis",
+    "cat08_regression_classification",
+    "cat09_time_series",
+    "cat10_multistep_exploratory",
+    "cat11_visualization_reporting",
+    "cat12_ambiguous_adversarial"
+  ]
+}

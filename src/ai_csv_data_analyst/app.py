@@ -47,6 +47,8 @@ def main() -> None:
     encoding_val = None
     missing_tokens: list[str] = []
     per_col_missing_tokens: dict[str, tuple[str, ...]] = {}
+    ask_question: str | None = None
+    use_llm = "--no-llm" not in raw_args
 
     # Parse parameterized flags
     positional: list[str] = []
@@ -58,6 +60,9 @@ def main() -> None:
             i += 2
         elif arg == "--encoding" and i + 1 < len(raw_args):
             encoding_val = raw_args[i + 1]
+            i += 2
+        elif arg == "--ask" and i + 1 < len(raw_args):
+            ask_question = raw_args[i + 1]
             i += 2
         elif arg == "--missing-tokens" and i + 1 < len(raw_args):
             missing_tokens = [t.strip() for t in raw_args[i + 1].split(",") if t.strip()]
@@ -148,6 +153,19 @@ def main() -> None:
                 print(f"✗ Validation failed: {csv_file}")
                 if loaded.error:
                     print(f"  Error: {loaded.error.message}")
+            return
+
+        if ask_question is not None:
+            from ai_csv_data_analyst.interfaces.cli import run_ask_command
+            run_ask_command(
+                csv_file,
+                ask_question,
+                delimiter=delimiter_val,
+                use_llm=use_llm,
+                output_json=output_json,
+                profiling_config=cfg,
+                strict_mode=strict_mode,
+            )
             return
 
         # Profile CSV

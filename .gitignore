@@ -219,3 +219,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Large local benchmark datasets (>10MB / >100MB GitHub limit)
+demo_data/creditcard.csv
+demo_data/globalterrorismdb_0718dist.csv
+demo_data/jena_climate_2009_2016.csv
+demo_data/mnist_test.csv
+
+# Generated benchmark plot artifacts
+experiments/benchmark_base_vs_engine/results/raw/artifacts/

@@ -5,7 +5,8 @@ A deterministic, local-first CSV ingestion, data-integrity, and statistical prof
 [![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://python.org)
 [![Zero External Runtime Dependencies](https://img.shields.io/badge/runtime%20dependencies-zero%20(stdlib%20only)-success.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Tests Passing](https://img.shields.io/badge/tests-88%20passed-brightgreen.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/tests-109%2B%20passed-brightgreen.svg)](tests/)
+[![Blueprints](https://img.shields.io/badge/blueprints-16%20validated-blue.svg)](src/ai_csv_data_analyst/blueprints/blueprint_registry.py)
 
 ---
 
@@ -100,7 +101,17 @@ Traditional profiling tools conflate the storage type of a column with its analy
 - **Audit Provenance**:
   - Tracks package version, active git commit hash, resolved filesystem module path, python version, file SHA-256 fingerprint, timestamp, and effective configuration.
 
-### E. Isolated SLM Decision-Testing Harness ([`experiments/llm_decision_testing/`](file:///home/akshit/ai-csv-data-analyst/experiments/llm_decision_testing/))
+### E. Modular Blueprint Architecture, Selective SLM Routing & Benchmark V1.0
+The project has been migrated to a full modular blueprint-driven analytical engine (`src/ai_csv_data_analyst/`):
+- **16 Validated Analytical Blueprints** ([`blueprint_registry.py`](src/ai_csv_data_analyst/blueprints/blueprint_registry.py)): `descriptive_stats_numeric`, `categorical_frequency`, `distribution_analysis`, `outlier_detection`, `bivariate_correlation`, `correlation_matrix`, `group_comparison`, `one_sample_t_test`, `paired_t_test`, `chi_square_independence`, `linear_regression`, `logistic_regression`, `empirical_probability`, `conditional_probability`, `distribution_probability`, and `time_series_trend`.
+- **Selective SLM Invocation (`Mode A / Mode B / Mode C`)** ([`analytical_planner.py`](src/ai_csv_data_analyst/intelligence/analytical_planner.py), [`workflow_engine.py`](src/ai_csv_data_analyst/orchestration/workflow_engine.py)): Bypasses local Ollama (`qwen3.5:0.8b`) on high-confidence column-grounded requests (Mode A), invokes the SLM on unfamiliar/indirect phrasing (Mode B), and enforces deterministic clarification/abstention (Mode C).
+- **Date-Format Resolution Workflow**: Detects ambiguous `DD.MM.YYYY` / `DD/MM/YYYY` dates, prompts the user for clarification rather than guessing, and supports `AnalyticalSession.resolve_date_format(column, date_format)` for in-memory re-profiling and downstream `time_series_trend` analysis.
+- **Regression Predictive Evaluation & Safety**: Separates in-sample OLS/logistic fit from held-out `train_test_split` + 5-fold CV (`MAE`, `MSE`, `RMSE`, `R²`, `Precision`, `Recall`, `F1`, `Confusion Matrix`, `ROC-AUC`), and blocks target leakage (`target_col in predictor_cols`).
+- **Recursive Result Validation & Visualization**: Validates nested `p_value`/probability/CI/non-finite outputs, integrates `histogram`, `bar`, `scatter`, `line`, and grouped `box` plots into `AnalyticalSession.ask()` reports, and separates `DATA_ERROR`, `DATA_WARNING`, `SUSPICIOUS_OBSERVATION`, and `STATISTICAL_ANOMALY` in user-facing quality explanations.
+- **Controlled Benchmark V1.0** ([`experiments/benchmark_base_vs_engine/`](experiments/benchmark_base_vs_engine/reports/benchmark_report.md)): Evaluated **240 paired tasks** across **12 datasets** (Dev=60, Val=60, Held-out=120) and **12 task families**:
+  - **Integrated Engine vs Standalone Base `qwen3.5:0.8b`:** Final Answer Score **83.04 vs 41.79** (`+41.25` pts, 95% CI `[32.68, 49.39]`), Strict Task Success **65.42% vs 3.33%** (`+62.08` pp, McNemar $p < 10^{-6}$), Critical Errors **0.83% vs 57.08%**, Total Tokens **75,418 vs 553,324** (`-86.4%`).
+
+### F. Isolated SLM Decision-Testing Harness ([`experiments/llm_decision_testing/`](experiments/llm_decision_testing/))
 To evaluate how specialized small language models (such as `qwen3.5:0.8b` running locally via Ollama) interpret the structured JSON profiles produced by this engine, a strictly isolated experimentation environment is included:
 - **Zero Impact on Production**: Treat all `src/`, `tests/`, and root project files as read-only.
 - **Standard Library HTTP Client**: Communicates with OpenAI-compatible Ollama endpoints without external networking packages.
@@ -113,43 +124,34 @@ To evaluate how specialized small language models (such as `qwen3.5:0.8b` runnin
 
 ```
 ai-csv-data-analyst/
-├── src/ai_csv_data_analyst/             # Core Engine (Zero external dependencies)
-│   ├── __init__.py                      # Package entry point and public exports
-│   ├── __main__.py                      # Command-line module runner
-│   ├── app.py                           # CLI interface and terminal formatters
-│   ├── config.py                        # Immutable configuration dataclasses (ProfilingConfig)
-│   ├── diagnostics.py                   # Structural diagnostics and ColumnValueCounts models
-│   ├── loader.py                        # Streamed CSV loading, encodings, header resolution
-│   ├── parser.py                        # Auditable numeric, datetime, and boolean parsers
-│   ├── profiler.py                      # Statistical profiling, Tukey IQR, relational analysis
-│   └── types_and_roles.py               # PhysicalType vs SemanticRole inference engine
-├── tests/                               # Core Verification Suite (88 pytest tests)
-│   ├── test_app.py                      # CLI integration and help flag tests
-│   ├── test_demo_data.py                # Real-world benchmark CSV tests
-│   ├── test_hardened_cli.py             # CLI strict, encoding, and missing-token flag tests
-│   ├── test_hardened_loader.py          # Encoding fallbacks, delimiter, width deficit/surplus tests
-│   ├── test_loader.py                   # Basic CSV loading and error boundary tests
-│   ├── test_profiler.py                 # Summary metrics, top-10 frequencies, deterministic sorting
-│   ├── test_targeted_fixes.py           # Date ambiguity, identifier roles, sentinels, provenance
-│   ├── test_types_and_profiling.py      # Physical vs semantic roles, Tukey outliers, relational keys
-│   └── test_value_classification_and_parser.py # Invariant reconciliation, auditable parsing
-├── experiments/                         # Isolated Experimental Environments
-│   └── llm_decision_testing/            # Standalone Qwen 3.5 0.8B Decision-Testing Harness
-│       ├── cases/                       # 8 test scenario specifications
-│       ├── fixtures/                    # Pre-generated DatasetProfile fixtures
-│       ├── prompts/                     # System prompts for structured analytical planning
-│       ├── tests/                       # 17 standalone unit tests for schema validation
-│       ├── decision_schema.py           # JSON validation schema and metric evaluators
-│       ├── llm_client.py                # Stdlib HTTP client for Ollama / OpenAI endpoints
-│       ├── profile_adapter.py           # Read-only adapter for main profiling engine
-│       ├── run_experiment.py            # CLI test runner (--offline, --suite, --case)
-│       └── README.md                    # Detailed documentation for LLM testing
-├── demo_data/                           # Real-world benchmark datasets (read-only)
-│   ├── amazon_extracted/                # Amazon sales dataset (currency symbols, long text)
-│   └── ...                              # Boston Housing, Telco Churn, Credit Card, etc.
+├── src/ai_csv_data_analyst/             # Modular Blueprint Analytical Engine
+│   ├── analytics/                       # Hypothesis tests, regression, outliers, probability, time-series
+│   ├── blueprints/                      # 16 versioned blueprints, matcher, applicability & param validators
+│   ├── core/                            # Config, schemas, execution context, artifact manager, exceptions
+│   ├── ingestion/                       # Pandas-backed CSV ingestion, encoding/delimiter detection
+│   ├── intelligence/                    # Local Ollama client, selective planner, interpreter, parser, responder
+│   ├── interfaces/                      # Public Python API (analyze_csv) & CLI (--ask)
+│   ├── memory/                          # Config-hashed DatasetCache, ResultCache, ExecutionHistory
+│   ├── orchestration/                   # AnalyticalSession, execution_manager, recursive result_validator
+│   ├── profiling/                       # Semantic classifier, datetime/identifier detectors, compact profiles
+│   ├── quality/                         # Context-aware data-quality scorer (errors vs warnings vs anomalies)
+│   ├── reporting/                       # Structured auditable report builder
+│   ├── statistics/                      # Descriptive stats, distribution fitting, correlations, frequency
+│   ├── visualization/                   # Chart selector & Matplotlib generator (hist, bar, scatter, line, box)
+│   └── ...                              # Core stdlib loader, parser, profiler, types_and_roles, app
+├── tests/                               # Core + Modular Verification Suite (109+ pytest tests)
+│   ├── blueprints/                      # Blueprint registry & applicability tests
+│   ├── integration/                     # End-to-end AnalyticalSession, caching, visualization, CLI tests
+│   ├── llm/                             # Structured output parsing & SLM fallback tests
+│   ├── unit/                            # Ingestion, quality, statistics, Milestone 9 & 10 tests
+│   └── ...                              # Core loader, profiler, CLI, and invariant tests
+├── experiments/
+│   ├── llm_decision_testing/            # Standalone Qwen 3.5 0.8B Decision-Testing Harness
+│   └── benchmark_base_vs_engine/        # Benchmark V1.0: Base Qwen vs Integrated Engine (240 cases, 12 datasets)
+├── demo_data/                           # Real-world benchmark datasets
+├── POST_MIGRATION_AUDIT.md              # Post-migration audit + Milestone 9 & 10 results
 ├── VISION.md                            # Architectural blueprint for the autonomous SLM analyst
-├── pyproject.toml                       # Build configuration and optional dev dependencies
-├── requirements.txt                     # Dev dependencies pin
+├── pyproject.toml                       # Build configuration and dependencies
 └── README.md                            # Complete project guide and reference
 ```
 
@@ -204,6 +206,8 @@ The CLI can be invoked using either `ai-csv-data-analyst` or `python -m ai_csv_d
 | `--encoding` | `<enc>` | Force an encoding (e.g. `utf-8`, `latin-1`, `cp1252`). Default: auto-sniff with fallbacks. |
 | `--missing-tokens` | `<t1,t2,...>` | Comma-separated global missing-value tokens (e.g. `NA,N/A,null,EMPTY,-`). |
 | `--col-missing-tokens`| `<col:t1,t2;...>` | Per-column missing-value tokens (e.g. `Age:999,NA;Income:-1`). |
+| `--ask "<query>"` | String | Answer a natural-language analytical question using validated blueprints. |
+| `--no-llm` | Flag | Force deterministic planning & explanation without calling a local SLM. |
 | `--help`, `-h` | Flag | Display CLI options and usage instructions. |
 
 ### CLI Usage Examples
@@ -432,19 +436,16 @@ When executed with `--json` or exported via `profile.to_dict()`, the engine emit
 
 The project maintains extensive test coverage across unit tests, edge-case invariants, real-world demo datasets, and decision-testing suites.
 
-### Running Core Tests (88 Tests)
+### Running Core & Modular Tests (109+ Tests)
 ```bash
-# Run the complete test suite
-pytest
+# Run the complete unit/integration suite (excluding multi-GB demo_data scan)
+pytest -q --ignore=tests/test_demo_data.py
 
-# Run with verbose reporting
-pytest -v
+# Run Milestone 9 & 10 repair and generalisation tests
+pytest -v tests/unit/test_milestone9_repairs.py tests/unit/test_milestone10_generalisation.py
 
-# Run targeted test suites
-pytest tests/test_targeted_fixes.py -v
-pytest tests/test_types_and_profiling.py -v
-pytest tests/test_value_classification_and_parser.py -v
-pytest tests/test_hardened_loader.py -v
+# Run Benchmark V1.0 integrity tests
+pytest -v experiments/benchmark_base_vs_engine/tests/
 ```
 
 ### Running Isolated LLM Decision-Testing Suite (17 Tests)
@@ -470,9 +471,10 @@ For a comprehensive explanation of the long-term system architecture, consult [*
 - [x] **Phase 2: Auditable Parsing & Dual-Layer Types** (Physical storage vs. semantic analytical roles, invariant reconciliation).
 - [x] **Phase 3: Contextual Date Disambiguation & Relational Keys** (Admission/discharge alignment, Tukey IQR outlier candidates).
 - [x] **Phase 4: Isolated LLM Decision-Testing Harness** (Benchmarking Qwen 3.5 0.8B on structured profile consumption).
-- [ ] **Phase 5: Persistent Analytical Blueprint Library** (Versioned, parameterizable statistical procedures: distribution analysis, group comparisons, key detection).
-- [ ] **Phase 6: Controlled Execution Sandbox** (Sandboxed Python execution layer verifying inputs, outputs, and sample size denominators).
-- [ ] **Phase 7: SLM Fine-Tuning** (Instruction-tuning specialized SLMs on blueprint retrieval and non-destructive reasoning).
+- [x] **Phase 5: Persistent Analytical Blueprint Library** (16 versioned, validated procedures covering descriptive stats, distributions, outliers, correlation, hypothesis tests, regression, probability, and time-series trends).
+- [x] **Phase 6: Controlled Execution & Validation Layer** (Whitelist-only execution, selective SLM routing, recursive post-execution validation, visualization, caching, date-format resolution, and `AnalyticalSession` orchestration).
+- [x] **Phase 7: Controlled Comparative Benchmark V1.0** (240 paired cases across 12 datasets & 12 task families comparing Base Qwen vs Integrated Engine vs Deterministic Control).
+- [ ] **Phase 8: SLM Fine-Tuning** (Instruction-tuning specialized SLMs on blueprint retrieval and non-destructive reasoning).
 
 ---
 

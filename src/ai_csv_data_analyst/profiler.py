@@ -360,8 +360,8 @@ def calculate_datetime_stats(
                 parsed_records.append({"raw": s, "status": "invalid"})
             continue
 
-        # Check slash or dash dates: P1 / P2 / P3
-        slash_m = re.match(r"^(\d{1,4})[/-](\d{1,2})[/-](\d{1,4})", s)
+        # Check slash, dot, or dash dates: P1 / P2 / P3
+        slash_m = re.match(r"^(\d{1,4})[./-](\d{1,2})[./-](\d{1,4})", s)
         if slash_m:
             p1, p2, p3 = int(slash_m.group(1)), int(slash_m.group(2)), int(slash_m.group(3))
             if p3 >= 1000:
@@ -470,8 +470,12 @@ def calculate_datetime_stats(
     # Determine chosen format from evidence
     chosen_format = None
     resolution_method = "unresolved"
+    col_fmt = cfg.per_column_date_formats.get(column_name) if hasattr(cfg, "per_column_date_formats") else None
 
-    if cfg.datetime_formats:
+    if col_fmt:
+        chosen_format = col_fmt
+        resolution_method = "configured_format"
+    elif cfg.datetime_formats:
         chosen_format = cfg.datetime_formats[0]
         resolution_method = "configured_format"
     elif count_unambiguous_iso > 0 and count_unambiguous_dmy == 0 and count_unambiguous_mdy == 0 and count_ambiguous == 0:
@@ -495,25 +499,28 @@ def calculate_datetime_stats(
     contextually_resolved_count = 0
     unresolved_ambiguous_count = 0
 
+    _DMY_FORMATS = ("%d/%m/%Y", "%d.%m.%Y", "%d-%m-%Y")
+    _MDY_FORMATS = ("%m/%d/%Y", "%m.%d.%Y", "%m-%d-%Y")
+
     for rec in parsed_records:
         status = rec.get("status")
         if status == "iso" and (chosen_format == "%Y-%m-%d" or chosen_format is None):
             resolved_dates.append(rec["dt_iso"])
         elif status == "unambiguous_dmy":
-            if chosen_format == "%d/%m/%Y":
+            if chosen_format in _DMY_FORMATS:
                 resolved_dates.append(rec["dt_dmy"])
         elif status == "unambiguous_mdy":
-            if chosen_format == "%m/%d/%Y":
+            if chosen_format in _MDY_FORMATS:
                 resolved_dates.append(rec["dt_mdy"])
         elif status == "symmetric":
-            if chosen_format in ("%d/%m/%Y", "%m/%d/%Y"):
+            if chosen_format in _DMY_FORMATS + _MDY_FORMATS:
                 resolved_dates.append(rec["dt_dmy"])
         elif status == "ambiguous":
             row_res = rec.get("row_resolved")
-            if row_res == "context_dmy" or (chosen_format == "%d/%m/%Y" and resolution_method in ("unambiguous_samples", "contextual_evidence", "configured_format")):
+            if row_res == "context_dmy" or (chosen_format in _DMY_FORMATS and resolution_method in ("unambiguous_samples", "contextual_evidence", "configured_format")):
                 resolved_dates.append(rec["dt_dmy"])
                 contextually_resolved_count += 1
-            elif row_res == "context_mdy" or (chosen_format == "%m/%d/%Y" and resolution_method in ("unambiguous_samples", "contextual_evidence", "configured_format")):
+            elif row_res == "context_mdy" or (chosen_format in _MDY_FORMATS and resolution_method in ("unambiguous_samples", "contextual_evidence", "configured_format")):
                 resolved_dates.append(rec["dt_mdy"])
                 contextually_resolved_count += 1
             else:
@@ -534,6 +541,8 @@ def calculate_datetime_stats(
         is_definitive = False
         uncertainty = "Date format remains ambiguous (could be DD/MM/YYYY or MM/DD/YYYY); definitive date range withheld."
 
+    sample_ambiguous = [rec["raw"] for rec in parsed_records if rec.get("status") == "ambiguous"][:3]
+
     return {
         "valid_timestamp_count": len(resolved_dates),
         "min_timestamp": min_ts,
@@ -542,6 +551,7 @@ def calculate_datetime_stats(
         "ambiguous_dates_count": count_ambiguous,
         "contextually_resolved_count": contextually_resolved_count,
         "unresolved_ambiguous_count": unresolved_ambiguous_count,
+        "sample_ambiguous_values": sample_ambiguous,
         "invalid_dates_count": count_invalid,
         "conflicting_dates_count": context_conflicts,
         "chosen_format": chosen_format,
@@ -720,6 +730,7 @@ def profile_csv(
     config: ProfilingConfig | None = None,
     delimiter: str | None = ",",
     strict_mode: bool | None = None,
+    loaded_csv: LoadedCSV | None = None,
 ) -> DatasetProfile:
     """
     Generate an auditable, deterministic profile for a CSV file.
@@ -729,6 +740,7 @@ def profile_csv(
         config: Optional ProfilingConfig instance.
         delimiter: Column delimiter. Defaults to ','. If None, attempts auto-detection.
         strict_mode: Strict loading mode.
+        loaded_csv: Optional pre-loaded LoadedCSV to avoid reading the file twice.
 
     Returns:
         DatasetProfile: Complete structured profile of the dataset.
@@ -736,11 +748,15 @@ def profile_csv(
     cfg = config or ProfilingConfig()
     path_obj = Path(file_path)
 
-    loaded: LoadedCSV = load_csv(
-        file_path=file_path,
-        delimiter=delimiter,
-        config=cfg,
-        strict_mode=strict_mode,
+    loaded: LoadedCSV = (
+        loaded_csv
+        if loaded_csv is not None
+        else load_csv(
+            file_path=file_path,
+            delimiter=delimiter,
+            config=cfg,
+            strict_mode=strict_mode,
+        )
     )
 
     fingerprint = _compute_fingerprint(path_obj)
